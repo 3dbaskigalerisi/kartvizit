@@ -87,14 +87,12 @@ a.href=u;a.download="Serhat-Yazici.vcf";document.body.appendChild(a);a.click();d
 })();
 </script>
 <script>
-(function(){var b=document.getElementById("addContact");if(!b)return;
-b.addEventListener("click",function(){
-var v=["BEGIN:VCARD","VERSION:3.0","N:Yazıcı;Serhat;;;","FN:Serhat Yazıcı","ORG:3D Baskı Galerisi","TITLE:3D Baskı Galerisi","TEL;TYPE=CELL,VOICE:+905434687256","EMAIL;TYPE=INTERNET:3dbaskigalerisi@gmail.com","URL:https://3dbaskigalerisi.com","URL;TYPE=Instagram:https://instagram.com/3dbaskigalerisi","NOTE:3D Baskı Galerisi - Hızlı teklif ve iletişim","END:VCARD"].join("\r\n");
-var blob=new Blob([v],{type:"text/vcard;charset=utf-8"});
-var f=new File([blob],"Serhat-Yazici-3D-Baski-Galerisi.vcf",{type:"text/vcard"});
-if(navigator.canShare&&navigator.canShare({files:[f]})&&navigator.share){navigator.share({files:[f],title:"Serhat Yazıcı"}).catch(function(){})}
-else{var u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="Serhat-Yazici-3D-Baski-Galerisi.vcf";document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(u)},1500)}
-});
+(function(){var b=document.getElementById("iban"),s=document.getElementById("ibanSub"),t;
+if(!b||!s)return;var orig=s.textContent;
+function fallback(v){var a=document.createElement("textarea");a.value=v;a.setAttribute("readonly","");a.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(a);a.select();a.setSelectionRange(0,v.length);var ok=false;try{ok=document.execCommand("copy")}catch(e){}document.body.removeChild(a);return ok}
+function done(ok){s.textContent=ok?"IBAN kopyalandı":"Kopyalanamadı, elle seçin";clearTimeout(t);t=setTimeout(function(){s.textContent=orig},2000)}
+b.addEventListener("click",function(){var v=b.getAttribute("data-iban");
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(function(){done(true)},function(){done(fallback(v))})}else{done(fallback(v))}});
 })();
 </script>
 </body></html>
